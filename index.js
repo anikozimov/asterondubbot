@@ -1,3 +1,4 @@
+const http = require('http');
 const { Telegraf } = require('telegraf');
 const { BOT_TOKEN, BOT_NAME } = require('./src/config');
 const { connectDb } = require('./src/services/db');
@@ -15,7 +16,18 @@ bot.use(antiSpamMiddleware());
 registerAdminHandlers(bot);
 registerUserHandlers(bot, isAdminInFlow);
 
+const PORT = process.env.PORT || 3000;
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end(`${BOT_NAME} ishlamoqda!`);
+});
+
 async function start() {
+  server.listen(PORT, () => {
+    console.log(`🌐 HTTP server ${PORT}-portda ishga tushdi`);
+  });
+
   await connectDb();
   await bot.launch();
   console.log(`🚀 ${BOT_NAME} (MongoDB) muvaffaqiyatli ishga tushdi!`);
@@ -26,5 +38,10 @@ start().catch((err) => {
   process.exit(1);
 });
 
-process.once('SIGINT', () => bot.stop('SIGINT'));
-process.once('SIGTERM', () => bot.stop('SIGTERM'));
+function shutdown(signal) {
+  bot.stop(signal);
+  server.close(() => process.exit(0));
+}
+
+process.once('SIGINT', () => shutdown('SIGINT'));
+process.once('SIGTERM', () => shutdown('SIGTERM'));
