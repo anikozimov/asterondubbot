@@ -1,0 +1,26 @@
+{
+  "name": "asteron-dubbing-bot",
+  "version": "2.0.0",
+  "description": "Asteron Dubbing — Telegram fandub (anime/serial) boti (Termux + Node.js + MongoDB)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "telegraf",
+    "mongodb",
+    "mongoose",
+    "anime",
+    "fandub",
+    "termux"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.8.0",
+    "telegraf": "^4.16.3"
+  }
+}
